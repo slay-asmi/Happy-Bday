@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy bday🎂✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Gaegu&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+:root {
+    --pastel-pink: #ffb7b2;
+    --pastel-green: #c7ceea;
+    --pastel-purple: #e2f0cb;
+    --pastel-yellow: #fff5b7;
+    --text-color: #5d5d5d;
+}
+
+body {
+    margin:0; padding:0;
+    font-family: 'Gaegu', cursive;
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fad0c4,#a18cd1);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+}
+
+/* Background animation */
+@keyframes gradientBG{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+@keyframes shake{0%{transform:rotate(0deg);}25%{transform:rotate(5deg);}75%{transform:rotate(-5deg);}100%{transform:rotate(0deg);}}
+
+/* Container */
+.container{
+    width:90%; max-width:500px; height:85vh;
+    background: rgba(255,255,255,0.95);
+    border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    position: relative; padding:20px;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    border:5px solid #fff; overflow-y:auto;
+}
+
+/* Slides */
+.slide{display:none; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; text-align:center; animation:fadeIn 0.8s;}
+.active-slide{display:flex;}
+h1{font-family:'Fredoka One',cursive;font-size:2.5rem;color:var(--pastel-pink);margin-bottom:20px;text-shadow:2px 2px #fff;}
+p{font-size:1.4rem; line-height:1.6; margin-bottom:20px;}
+
+/* Buttons */
+.btn{background: var(--pastel-pink);border:none;padding:15px 40px;font-family:'Fredoka One',cursive;font-size:1.2rem;color:white;border-radius:50px;cursor:pointer;transition:transform 0.2s;box-shadow:0 5px 15px rgba(255,183,178,0.6);margin-top:10px;}
+.btn:hover{transform:scale(1.05) rotate(-2deg);}
+
+/* Cooking area */
+.cooking-area{display:flex;gap:15px;margin:20px 0;flex-wrap:wrap;justify-content:center;}
+.ingredient{font-size:3rem;cursor:pointer;transition:transform 0.2s;user-select:none;}
+.ingredient:hover{transform:scale(1.3) rotate(-5deg);}
+.ingredient:active{transform:scale(0.8);}
+.bowl{font-size:5rem;margin-top:20px;transition:transform 0.3s;}
+.shake-anim{animation:shake 0.5s;}
+
+/* Typewriter */
+.typewriter{display:inline-block;font-weight:bold;color:#ff6f91;}
+
+/* Progress bar */
+.progress-container{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:80%;height:10px;background:#eee;border-radius:10px;}
+.progress-bar{height:100%;background:var(--pastel-pink);width:0%;border-radius:10px;transition:width 0.5s;}
+
+/* Scrollable memory cards */
+.memory-card{background:rgba(255,255,255,0.8);border-radius:15px;padding:15px;margin:10px 0;width:90%;text-align:left;max-height:120px;overflow-y:auto;box-shadow:0 4px 10px rgba(0,0,0,0.1);transition:transform 0.3s;}
+.memory-card:hover{transform:scale(1.05) translateY(-5px);}
+
+/* Floating stickers */
+.floater{position:absolute;font-size:2rem;
+ /* animation:infinite ease-in-out; */
+ /* animation-duration: 1s !important;
+ animation-timing-function: linear !important; */
+ /* animation: float 2s linear infinite; */
+opacity:0.7;z-index:-1;}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <!-- Slide 1 -->
+    <div class="slide active-slide" id="slide1">
+        <h1>Hey pretty little baby!🫵</h1>
+        <p>Can you feel it? It's your day!👀</p>
+        <h3>guess who prepared smt for a little birdie?🫣<br>
+            yes, a certain someone did!🤭</h3>
+        <div style="font-size:4rem; margin:20px;">🥳✨</div>
+        <button class="btn" onclick="nextSlide(2); miniConfetti()">Let's Start the Fun ➜</button>
+    </div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2" style="position: relative; overflow: visible;">
+
+  <!-- Button Container -->
+  <div style="position: relative; display: inline-block; margin-top:20px;">
+    <button onclick="openCatPopup()" 
+    style="
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #ff9ad5, #ffd1dc, #ffb3f4);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 15px rgba(255, 105, 180, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    ">
+      🎁 Tap for a surprise!
+    </button>
+
+    <!-- Floating Hearts & Sparkles -->
+    <div id="particles-slide2" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:visible;"></div>
+  </div>
+
+  <!-- Popup -->
+  <div id="catPopup" 
+  style="
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter: blur(3px);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+  ">
+    <div style="
+      background:white;
+      padding:20px;
+      width:300px;
+      border-radius:20px;
+      text-align:center;
+      position:relative;
+      animation: pop 0.3s ease;
+    ">
+    
+      <!-- Close button -->
+      <span onclick='closeCatPopup()' 
+      style="
+        position:absolute;
+        top:10px; right:15px;
+        cursor:pointer; 
+        font-size:22px;
+      ">×</span>
+
+      <!-- Cat GIF -->
+      <img src="https://media1.tenor.com/m/DS6VdZf0umMAAAAC/fun-celebration.gif" 
+      style="width:180px;">
+
+      <h3 style="margin-top:10px; color:#ff4fa6;">
+        🎉 Happy Birthday!! 🎀
+      </h3>
+      <p style="color:#444;">
+        The little shark that jumped out is jst me in costume 🤗💗✨
+      </p>
+      <button class="btn" onclick="nextSlide(3); miniConfetti()">Next ➜</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function openCatPopup() {
+  document.getElementById("catPopup").style.display = "flex";
+}
+
+function closeCatPopup() {
+  document.getElementById("catPopup").style.display = "none";
+}
+
+// Particles for Slide 2
+const particleContainer2 = document.getElementById('particles-slide2');
+const particlesCount2 = 15;
+for(let i=0; i<particlesCount2; i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDelay = Math.random() * 2 + 's';
+  p.innerHTML = Math.random() > 0.5 ? '💖' : '✨';
+  particleContainer2.appendChild(p);
+}
+</script>
+
+<style>
+@keyframes pop {
+  0% { transform: scale(0.7); opacity:0; }
+  100% { transform: scale(1); opacity:1; }
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 20px rgba(255, 105, 180, 0.6);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+button { animation: bounce 2s infinite; }
+
+.particle {
+  position: absolute;
+  font-size: 14px;
+  opacity: 0.8;
+  animation: float 3s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity:1; }
+  100% { transform: translateY(-50px) scale(0.8); opacity:0; }
+}
+</style>
+
+    <!-- Slide 3 -->
+    <div class="slide" id="slide3">
+        <h1>📝 Choose one!</h1>
+        <p>Pick your favorite emoji for today's vibe:</p>
+        <div class="cooking-area">
+            <div class="ingredient" onclick="nextSlide(4); miniConfetti()">🥳</div>
+            <div class="ingredient" onclick="nextSlide(4); miniConfetti()">🎊</div>
+            <div class="ingredient" onclick="nextSlide(4); miniConfetti()">🎂</div>
+            <div class="ingredient" onclick="nextSlide(4); miniConfetti()">🥂</div>
+        </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide" id="slide7">
+        <h1>💌 A Little Note...</h1>
+        <p id="typewriter1" class="typewriter"></p>
+        <button class="btn" onclick="nextSlide(1); miniConfetti()">Finish</button>
+    </div>
+
+    <!-- Slide 4: Cooking -->
+    <div class="slide" id="slide4">
+        <h1>👩‍🍳 Now its time for a sweet treat mission!</h1>
+        <p>Click all the ingredients to make your cake! </p>
+        <div class="cooking-area">
+            <div class="ingredient" onclick="addToBowl(this, '🥚'); miniConfetti()">🥚</div>
+            <div class="ingredient" onclick="addToBowl(this, '🥛'); miniConfetti()">🥛</div>
+            <div class="ingredient" onclick="addToBowl(this, '🍫'); miniConfetti()">🍫</div>
+            <div class="ingredient" onclick="addToBowl(this, '🍓'); miniConfetti()">🍓</div>
+            <div class="ingredient" onclick="addToBowl(this, '🧁'); miniConfetti()">🧁</div>
+        </div>
+        <div class="bowl" id="bowl">🥣</div>
+        <p id="cooking-status">Empty...</p>
+        <button class="btn hidden-btn" id="bakeBtn" style="display:none;" onclick="nextSlide(5); miniConfetti()">🔥 Bake It! 🔥</button>
+    </div>
+
+    <!-- Slide 5: Cake Reveal -->
+    <div class="slide" id="slide5">
+        <h1> Here's your Cake!🤓</h1>
+        <div style="font-size:5rem; margin:20px;">🎂✨</div>
+        <div style="font-size:3rem; margin:20px; color: #ff6f91;">Thusoo</div>
+
+        <p>Lame i know, but im far away so <br>(chup chap isse kaam chala lo)</p>
+        
+        <button class="btn" onclick="nextSlide(6); miniConfetti()">Next: Drama temm🤭</button>
+    </div>
+
+    <!-- Slide 6: Birthday Letter -->
+    <div class="slide" id="slide6">
+        <h1>Happy Birthday! 🎈</h1>
+        <div style="text-align:left; background:#fff5f5; padding:15px; border-radius:10px; border:2px dashed #ffb7b2; max-height:250px; overflow-y:scroll; width:90%;" id="letterContent">
+            <p style="font-size:1.2rem;margin:0;">
+                BHAI KA BDAY EEEEEEE  <br>
+                bhai ka bdayyy elelele 👅👅🤟,<br>
+                nili pari pili pari kamre me band h <br>
+                mujhe nadia pasand h, <br>
+                nadiaaa, jee. meri soni sawani, jee <br>
+                meri baggo HAPPY BIRTHDAY!!!💃🪩✨<br>
+                <br>
+              Babu, happy 18th birthday to you luv🥳, <br>hawwww mela babu 
+              18 ka ho gya 🥺<br> 
+              <br>
+               Hope this year brings you happiness, new memories and everything you've been wanting,
+               keep being the iconic diva that you are,im alway rooting for the best of u,
+               incoming new eras of ours may be heavily blessed by god zii 😭😭
+               <br>
+               
+                <p>May your birthday be filed with good memories and not be shitty LOVE YA!!🫶✨</p> <br>
+                <p>and once again HAPPY BIRTHDAYYY!! 😭🫂✨</p>
+        </div>
+        <br>
+        <button class="btn" onclick="nextSlide(7); miniConfetti()">ending with... ➜</button>
+    </div>
+</div>
+
+<script>
+// Slide navigation
+let totalSlides=7;
+let letterConfettiInterval;
+
+function nextSlide(num){
+    document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active-slide'));
+    document.getElementById('slide'+num).classList.add('active-slide');
+    document.getElementById('progressBar').style.width=((num-1)/(totalSlides-1))*100+'%';
+
+    if(num===7) typeWriterEffect("Don't be sed on your bday slay ur day 💅 and also ur gift awaits 👀...look forward to it!! yayy👯‍♀️✨","typewriter1");
+
+    if(num===7) startLetterConfetti(); else stopLetterConfetti();
+}
+
+// Typewriter
+function typeWriterEffect(text,id){
+    let i=0; document.getElementById(id).innerHTML="";
+    function type(){ if(i<text.length){document.getElementById(id).innerHTML+=text.charAt(i); i++; setTimeout(type,50);} else{document.getElementById('slide4Btn').style.display="inline-block";}}
+    type();
+}
+
+// Cooking
+let ingredientsAdded=0;
+function addToBowl(el,emoji){
+    el.style.visibility="hidden";
+    const bowl=document.getElementById('bowl');
+    bowl.classList.add('shake-anim');
+    setTimeout(()=>bowl.classList.remove('shake-anim'),500);
+    ingredientsAdded++;
+    document.getElementById('cooking-status').innerText="Mixing... "+ingredientsAdded+"/5";
+    if(ingredientsAdded===5){bowl.innerText="🥣✨"; document.getElementById('cooking-status').innerText="Ready to bake!"; document.getElementById('bakeBtn').style.display="inline-block";}
+}
+function bakeCake(){ confetti({particleCount:100,spread:70,origin:{y:0.6}}); nextSlide(6); }
+
+// Final Confetti
+function finalConfetti(){
+    var duration=5*1000;
+    var animationEnd=Date.now()+duration;
+    var defaults={startVelocity:30,spread:360,ticks:60,zIndex:0};
+    var interval=setInterval(function(){
+        var timeLeft=animationEnd-Date.now();
+        if(timeLeft<=0) return clearInterval(interval);
+        var particleCount=50*(timeLeft/duration);
+        confetti(Object.assign({},defaults,{particleCount,origin:{x:Math.random(),y:Math.random()-0.2}}));
+    },250);
+}
+
+// Mini Confetti on clicks
+function miniConfetti(){ confetti({particleCount:15,spread:50,startVelocity:20}); }
+
+// Continuous confetti on letter slide
+function startLetterConfetti(){
+    if(letterConfettiInterval) return;
+    letterConfettiInterval = setInterval(function(){
+        confetti({
+            particleCount: 8 + Math.random()*12,
+            spread: 70,
+            startVelocity: 30,
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
+        });
+    }, 200);
+}
+function stopLetterConfetti(){
+    if(letterConfettiInterval) { clearInterval(letterConfettiInterval); letterConfettiInterval=null; }
+}
+
+// Enter custom text
+function enterCustomText(){
+    let userText = prompt("Enter your custom message or IG link:");
+    if(userText){
+        let letterDiv = document.getElementById('letterContent');
+        let p = document.createElement('p');
+        p.style.marginTop='10px';
+        p.style.fontWeight='bold';
+        p.style.color='#ff6f91';
+        p.innerText = userText;
+        letterDiv.appendChild(p);
+    }
+}
+
+// Floating stickers
+const stickerEmojis=['🐱','🌸','🫣','love you','🫦','🫶','😚','😼','💋','🥀','🥂','🎀','🎊','🧸','🎉',
+'💕','💞','luv u','✨','✨','✨','✨','✨','✨','✨','✨','✨','✨','✨','✨','✨','✨','✨','💗','❤️‍🩹','🍓','🐱','🌸','🫣','🫦','🫶','😚','😼','💋','🥀','🥂','🎀','🎊','🧸','🎉',
+'❤️‍🩹','🍓','✨','✨','🍰','🎀','🎈','love you','💖','😻','✨','🦄','🍰','🎀','🎈','💖','🐱','🌸','🫣','🫦','🫶','😚','😼','💋','🥀','🥂','🎀','🎊','🧸','🎉','💋','💋','💋',
+'❤️‍🩹','🍓','love you','✨','love you','✨','💋','💋','💋','💋','🍰','🎀','love you','🎈','💖','🎊','🎊','🎊','🎊','🎊','🎊','🎊','🎊','🎊','😻','🐱','🌸','🫣','🫦','🫶','😚','😼','💋','🥀','🥂','🎀','🎊','🧸','🎉',
+'💕','❤️‍🩹','🍓','✨','✨','luv u','luv u','🍰','🎀','🎈','💖','😻','✨','✨','✨','✨'];
+
+for (let i = 0; i < stickerEmojis.length; i++) {
+    let span = document.createElement('span');
+    span.className = 'floater';
+    span.style.position = 'absolute';
+    span.style.top = Math.random() * 90 + '%'; // random initial top
+    span.style.left = Math.random() * 90 + '%'; // random horizontal
+    span.style.fontSize = (20 + Math.random() * 30) + 'px';
+    
+    // Random speed for each emoji
+    const speed = 0.20 + Math.random() * 0.30; // slower, smooth float
+    
+    // Random emoji
+    span.innerText = stickerEmojis[Math.floor(Math.random() * stickerEmojis.length)];
+    document.body.appendChild(span);
+    
+    // Animate continuously
+    function float() {
+        let currentTop = parseFloat(span.style.top);
+        currentTop -= speed; // move upward
+        if (currentTop <= -10) { // if it goes off-screen
+            currentTop = 100; // loop back to bottom
+            span.style.left = Math.random() * 90 + '%'; // optional: new horizontal
+        }
+        span.style.top = currentTop + '%';
+        requestAnimationFrame(float);
+    }
+    requestAnimationFrame(float);
+}
+</script>
+</body>
+</html>
